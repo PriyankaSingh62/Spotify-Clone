@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fab fa-spotify"></i>
+                    <span>Spotify</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="#" data-page="home">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" data-page="search">
+                            <i class="fas fa-search"></i>
+                            <span>Search</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" data-page="library">
+                            <i class="fas fa-book"></i>
+                            <span>Your Library</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="playlists">
+                <h3>Playlists</h3>
+                <div class="playlist-list" id="playlistList">
+                    <div class="playlist-item" data-playlist="liked">
+                        <i class="fas fa-heart"></i>
+                        <span>Liked Songs</span>
+                    </div>
+                </div>
+                <button class="create-playlist-btn" id="createPlaylistBtn">
+                    <i class="fas fa-plus"></i>
+                    Create Playlist
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-nav">
+                    <button class="nav-btn" id="backBtn"><i class="fas fa-chevron-left"></i></button>
+                    <button class="nav-btn" id="forwardBtn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="header-search" id="searchContainer">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="What do you want to listen to?" id="searchInput">
+                </div>
+                <div class="header-user">
+                    <button class="user-btn" id="userBtn">
+                        <i class="fas fa-user"></i>
+                        <span>User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area" id="contentArea">
+                <!-- Home Page -->
+                <div class="page active" id="homePage">
+                    <h1>Good afternoon</h1>
+                    <div class="quick-access">
+                        <div class="quick-item" data-playlist="liked">
+                            <img src="https://picsum.photos/seed/liked/60/60" alt="Liked Songs">
+                            <span>Liked Songs</span>
+                        </div>
+                        <div class="quick-item" data-playlist="chill">
+                            <img src="https://picsum.photos/seed/chill/60/60" alt="Chill Vibes">
+                            <span>Chill Vibes</span>
+                        </div>
+                        <div class="quick-item" data-playlist="workout">
+                            <img src="https://picsum.photos/seed/workout/60/60" alt="Workout Mix">
+                            <span>Workout Mix</span>
+                        </div>
+                        <div class="quick-item" data-playlist="focus">
+                            <img src="https://picsum.photos/seed/focus/60/60" alt="Focus Flow">
+                            <span>Focus Flow</span>
+                        </div>
+                        <div class="quick-item" data-playlist="bollywood">
+                            <img src="https://picsum.photos/seed/bollywood/60/60" alt="Bollywood Hits">
+                            <span>Bollywood Hits</span>
+                        </div>
+                    </div>
+
+                    <section class="section">
+                        <h2>Recently played</h2>
+                        <div class="cards-container" id="recentlyPlayed"></div>
+                    </section>
+
+                    <section class="section">
+                        <h2>Made for you</h2>
+                        <div class="cards-container" id="madeForYou"></div>
+                    </section>
+
+                    <section class="section">
+                        <h2>Bollywood Hits</h2>
+                        <div class="cards-container" id="bollywoodHits"></div>
+                    </section>
+
+                    <section class="section">
+                        <h2>Indian Artists</h2>
+                        <div class="cards-container" id="indianArtists"></div>
+                    </section>
+                </div>
+
+                <!-- Search Page -->
+                <div class="page" id="searchPage">
+                    <div class="search-content">
+                        <h1>Search</h1>
+                        <div class="search-categories">
+                            <div class="category-card" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+                                <h3>Pop</h3>
+                            </div>
+                            <div class="category-card" style="background: linear-gradient(135deg, #4ecdc4, #44a08d);">
+                                <h3>Rock</h3>
+                            </div>
+                            <div class="category-card" style="background: linear-gradient(135deg, #45b7d1, #96c93d);">
+                                <h3>Hip Hop</h3>
+                            </div>
+                            <div class="category-card" style="background: linear-gradient(135deg, #f9ca24, #f0932b);">
+                                <h3>Electronic</h3>
+                            </div>
+                            <div class="category-card" style="background: linear-gradient(135deg, #eb4d4b, #6639a6);">
+                                <h3>R&B</h3>
+                            </div>
+                            <div class="category-card" style="background: linear-gradient(135deg, #6c5ce7, #a29bfe);">
+                                <h3>Jazz</h3>
+                            </div>
+                            <div class="category-card" style="background: linear-gradient(135deg, #ff7675, #fd79a8);">
+                                <h3>Bollywood</h3>
+                            </div>
+                            <div class="category-card" style="background: linear-gradient(135deg, #fdcb6e, #e17055);">
+                                <h3>Indian Pop</h3>
+                            </div>
+                            <div class="category-card" style="background: linear-gradient(135deg, #00b894, #00cec9);">
+                                <h3>Classical</h3>
+                            </div>
+                        </div>
+                        <div class="search-results" id="searchResults"></div>
+                    </div>
+                </div>
+
+                <!-- Library Page -->
+                <div class="page" id="libraryPage">
+                    <div class="library-header">
+                        <h1>Your Library</h1>
+                        <div class="library-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="playlists">Playlists</button>
+                            <button class="filter-btn" data-filter="albums">Albums</button>
+                            <button class="filter-btn" data-filter="artists">Artists</button>
+                        </div>
+                    </div>
+                    <div class="library-content" id="libraryContent"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Player -->
+        <div class="player">
+            <div class="player-left">
+                <div class="now-playing">
+                    <img id="currentTrackImage" src="https://picsum.photos/seed/default/56/56" alt="Current Track">
+                    <div class="track-info">
+                        <div class="track-name" id="currentTrackName">No track playing</div>
+                        <div class="artist-name" id="currentArtistName">-</div>
+                    </div>
+                    <button class="like-btn" id="likeBtn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="player-center">
+                <div class="player-controls">
+                    <button class="control-btn" id="shuffleBtn">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="control-btn" id="prevBtn">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="control-btn play-btn" id="playPauseBtn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="control-btn" id="nextBtn">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="control-btn" id="repeatBtn">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                <div class="progress-container">
+                    <span class="time" id="currentTime">0:00</span>
+                    <div class="progress-bar">
+                        <div class="progress" id="progressBar"></div>
+                        <input type="range" class="progress-slider" id="progressSlider" min="0" max="100" value="0">
+                    </div>
+                    <span class="time" id="totalTime">0:00</span>
+                </div>
+            </div>
+
+            <div class="player-right">
+                <div class="volume-container">
+                    <button class="volume-btn" id="volumeBtn">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <div class="volume-bar">
+                        <div class="volume-level" id="volumeLevel"></div>
+                        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                    </div>
+                </div>
+                <button class="queue-btn" id="queueBtn">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Queue Modal -->
+    <div class="modal" id="queueModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Queue</h3>
+                <button class="close-btn" id="closeQueueBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="queue-list" id="queueList"></div>
+        </div>
+    </div>
+
+    <!-- Create Playlist Modal -->
+    <div class="modal" id="createPlaylistModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Playlist</h3>
+                <button class="close-btn" id="closePlaylistModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="playlistNameInput" placeholder="Playlist name">
+                <textarea id="playlistDescriptionInput" placeholder="Description (optional)"></textarea>
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="cancelPlaylistBtn">Cancel</button>
+                    <button class="btn-primary" id="createPlaylistConfirmBtn">Create</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <i class="fas fa-spinner"></i>
+        <p>Loading more content...</p>
+    </div>
+
+    <script src="spo.js"></script>
+</body>
+</html>
